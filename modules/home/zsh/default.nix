@@ -72,7 +72,7 @@ in
         latest_tag = "git tag --sort=creatordate | tail -n 1";
 
         # storage cleanup
-        delete_node_modules = "cd ${workspace.reposDir} && fd -d 2 -t d | rg node_modules | xargs rm -rf";
+        delete_node_modules = "fd -d 2 -t d -I -H '^node_modules$' ${workspace.reposDir} -X rm -rf";
         delete_old_nix_generations = "sudo nix-env --delete-generations -p /nix/var/nix/profiles/system ${cfg.generationRetention}";
 
         # open a nix shell with zsh
