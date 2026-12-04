@@ -41,14 +41,15 @@ local wrap_fugitive_diffget_maps = function(bufnr)
 end
 
 -- fugitive defines d2o/d3o buffer-locally when :Gvdiffsplit! opens, and the
--- diff it starts fires DiffUpdated once those maps exist.
+-- diff it starts fires DiffUpdated with the merged file current once those
+-- maps exist. Only the current buffer is touched because DiffUpdated also
+-- fires while :only is closing diff windows, and reading another window's
+-- buffer at that point segfaults nvim 0.12.
 autocmd("DiffUpdated", {
   group = daniel_Fugitive,
   pattern = "*",
   callback = function()
-    vim.iter(vim.api.nvim_tabpage_list_wins(0))
-      :map(vim.api.nvim_win_get_buf)
-      :each(wrap_fugitive_diffget_maps)
+    wrap_fugitive_diffget_maps(vim.api.nvim_get_current_buf())
   end,
 })
 autocmd("BufWinEnter", {
