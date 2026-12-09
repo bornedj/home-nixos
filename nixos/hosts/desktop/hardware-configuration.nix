@@ -32,6 +32,7 @@
   # nvidia setup
   hardware.graphics.enable = true;
   services.xserver.videoDrivers = ["nvidia"];
+  nixpkgs.allowedUnfree = [ "nvidia-x11" "nvidia-settings" "nvidia-kernel-modules" ];
   hardware.nvidia = {
       modesetting.enable = true;
       powerManagement.enable = false;
