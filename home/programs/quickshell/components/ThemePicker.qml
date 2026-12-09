@@ -14,6 +14,21 @@ Scope {
     property bool open: false
     property var themes: []
     property string current: ""
+    // Snapshotted on toggle: focus-follows-mouse would otherwise move the
+    // layer to another output while the picker is open.
+    property var targetScreen: null
+
+    // Colors.qml starts out transparent until colors.json has been read, which
+    // would leave the panel invisible on a fresh login.
+    function themed(color: string, fallback: string): color {
+        return color === "transparent" ? fallback : color;
+    }
+    readonly property color surface: themed(Colors.md3.surface, "#1e1e2e")
+    readonly property color card: themed(Colors.md3.surface_container, "#313244")
+    readonly property color cardSelected: themed(Colors.md3.surface_container_highest, "#45475a")
+    readonly property color accent: themed(Colors.md3.primary, "#89b4fa")
+    readonly property color text: themed(Colors.md3.on_surface, "#cdd6f4")
+    readonly property color textMuted: themed(root.textMuted, "#a6adc8")
 
     readonly property string home: Quickshell.env("HOME")
 
@@ -27,6 +42,11 @@ Scope {
         target: "theme"
 
         function toggle(): void {
+            if (!root.open) {
+                root.targetScreen = Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null;
+                themesFile.reload();
+                currentFile.reload();
+            }
             root.open = !root.open;
         }
     }
@@ -34,6 +54,8 @@ Scope {
     // Theme names are dynamic, so the manifest is parsed by hand instead of
     // going through a JsonAdapter.
     FileView {
+        id: themesFile
+
         path: root.home + "/.config/theme/themes.json"
         watchChanges: true
         onFileChanged: reload()
@@ -45,19 +67,24 @@ Scope {
                     primary: manifest[name].primary
                 }));
             } catch (e) {
-                root.themes = [];
+                console.warn("ThemePicker: invalid themes.json, keeping previous list:", e);
             }
         }
-        onLoadFailed: root.themes = []
+        onLoadFailed: error => console.warn("ThemePicker: could not read themes.json:", error)
     }
 
     FileView {
+        id: currentFile
+
         path: root.home + "/.local/state/theme/current"
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
         onLoaded: root.current = text().trim()
-        onLoadFailed: root.current = ""
+        onLoadFailed: error => {
+            console.warn("ThemePicker: could not read theme state:", error);
+            root.current = "";
+        }
     }
 
     Process {
@@ -74,10 +101,11 @@ Scope {
             readonly property real cellWidth: 300
             readonly property real cellHeight: 214
             readonly property real padding: 20
-            readonly property int columns: Math.max(1, Math.min(root.themes.length, 4, Math.floor((width * 0.85 - 2 * padding) / cellWidth)))
+            readonly property real screenWidth: screen?.width ?? width
+            readonly property int columns: Math.max(1, Math.min(root.themes.length, 4, Math.floor((screenWidth * 0.85 - 2 * padding) / cellWidth)))
             readonly property int rows: Math.max(1, Math.ceil(root.themes.length / columns))
 
-            screen: Quickshell.screens.find(s => s.name === Hyprland.focusedMonitor?.name) ?? null
+            screen: root.targetScreen
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
 
@@ -108,10 +136,10 @@ Scope {
                 anchors.centerIn: parent
                 width: win.columns * win.cellWidth + 2 * win.padding
                 height: Math.min(win.rows * win.cellHeight, win.height * 0.8) + header.height + 3 * win.padding
-                color: Colors.md3.surface
+                color: root.surface
                 radius: 12
 
-                // Swallow clicks so they do not reach the dismiss area.
+                // Keeps clicks on the panel from reaching the dismiss area behind it.
                 MouseArea {
                     anchors.fill: parent
                 }
@@ -131,7 +159,7 @@ Scope {
                         id: title
 
                         text: "Themes"
-                        color: Colors.md3.primary
+                        color: root.accent
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 16
@@ -143,7 +171,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: "hjkl move   enter apply   esc close"
-                        color: Colors.md3.on_surface_variant
+                        color: root.textMuted
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 12
@@ -155,7 +183,7 @@ Scope {
                     anchors.centerIn: parent
                     visible: root.themes.length === 0
                     text: "No themes found"
-                    color: Colors.md3.on_surface_variant
+                    color: root.textMuted
                     font {
                         family: "Maple Mono NF"
                         pixelSize: 14
@@ -228,10 +256,10 @@ Scope {
                                 margins: 6
                             }
                             radius: 12
-                            color: cell.selected ? Colors.md3.surface_container_highest : Colors.md3.surface_container
+                            color: cell.selected ? root.cardSelected : root.card
                             border {
                                 width: cell.active ? 2 : 0
-                                color: Colors.md3.primary
+                                color: root.accent
                             }
 
                             ClippingRectangle {
@@ -265,7 +293,7 @@ Scope {
                                 }
                                 text: cell.modelData.name + (cell.active ? "  (current)" : "")
                                 elide: Text.ElideRight
-                                color: cell.active ? Colors.md3.primary : Colors.md3.on_surface
+                                color: cell.active ? root.accent : root.text
                                 font {
                                     family: "Maple Mono NF"
                                     pixelSize: 14
@@ -276,7 +304,7 @@ Scope {
                             MouseArea {
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                onEntered: grid.currentIndex = cell.index
+                                onPositionChanged: grid.currentIndex = cell.index
                                 onClicked: root.pick(cell.modelData.name)
                             }
                         }
