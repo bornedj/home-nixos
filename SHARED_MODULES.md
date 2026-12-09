@@ -1,11 +1,115 @@
 # How the shared home-manager modules work
 
-This flake is the single source of the home-manager config that two
-machines share: this one (`.#desktop`, Hyprland desktop) and a work WSL box
-whose private flake consumes it as a flake input. This document explains
-where shared code goes, how each flake sources it, how the Nix module
-system composes the pieces, why the setup is built this way, and how the
-Neovim layers load.
+This flake shares config in two ways. `modules/home/` is the home-manager
+config that this repo and a work WSL box (whose private flake consumes it as
+a flake input) have in common. The desktop layer (`home/` plus `nixos/`) is
+shared only inside this repo, between the Hyprland machines. This document
+explains where shared code goes, how each flake sources it, how the desktop
+layer, themes and Hyprland config fit together, how the Nix module system
+composes the pieces, why the setup is built this way, and how the Neovim
+layers load.
+
+## Two kinds of sharing
+
+| | Cross-repo | In-repo desktop layer |
+| --- | --- | --- |
+| Where | `modules/home/` | `home/`, `nixos/` |
+| Export | `homeModules` | none |
+| Options | `bornedj.*` | `desktop.*` (`home/options.nix`) |
+| Shared by | this repo and the work flake | `desktop` and later `framework` |
+| Knows about | any machine | Hyprland, monitors, themes |
+
+Rules of thumb: if the work box could want it, it goes in `modules/home/`.
+If it needs Hyprland, a monitor name or a wallpaper, it stays in `home/`.
+The `desktop.*` options are declared in `home/options.nix`, not in
+`modules/home/`, because the cross-repo options have to make sense on every
+machine that imports them.
+
+The in-repo layer is split by who owns the fact:
+
+- `home/` is the single user `daniel` and knows nothing about which machine
+  it runs on. `home/daniel.nix` is the entry point.
+- `nixos/common.nix` is the system-wide config every host gets: locale,
+  time zone, pipewire, the user, zsh, Hyprland, fonts, nix settings, gc,
+  the unfree list and the hyprlock PAM service.
+- `nixos/hosts/<name>/` is machine facts: `configuration.nix` (boot,
+  hostname, anything hardware or taste specific), `hardware-configuration.nix`,
+  `nvidia.nix` where it applies, and the home-manager side in `home.nix`
+  and `monitors.lua`.
+
+### How `mkHost` composes a machine
+
+```
+flake.nix
+ |
+ +- homeModules = import ./modules/home          cross-repo, unchanged
+ |
+ +- nixosConfigurations
+     +- desktop   = mkHost "desktop"             nvidia, 2 monitors
+     +- framework = mkHost "framework"           laptop, added later
+
+mkHost name = nixosSystem { modules = [
+  ./nixos/common.nix                             shared system
+  ./nixos/hosts/${name}                          this machine's system
+  home-manager.nixosModules.home-manager
+  { home-manager.users.daniel.imports = [
+      ./home/daniel.nix                          the one user
+      ./nixos/hosts/${name}/home.nix             this machine's user facts
+  ]; }
+]; }
+
+              desktop                         framework (later)
+system   nixos/common.nix                nixos/common.nix
+         nixos/hosts/desktop/            nixos/hosts/framework/
+user     home/daniel.nix  <--- same file, same programs --->
+         nixos/hosts/desktop/home.nix    nixos/hosts/framework/home.nix
+           monitors DP-4 + DP-5            monitors eDP-1
+           theme.default = "ocean"         another theme.default
+           quickshell.gpu = "nvidia"       quickshell.battery.enable
+           monitors.lua                    hyprland.laptop.enable
+```
+
+### Adding a host
+
+For the `framework` laptop (or any other machine):
+
+1. Add `framework = mkHost "framework";` to `nixosConfigurations` in
+   `flake.nix`.
+2. Create `nixos/hosts/framework/` with:
+   - `default.nix` importing `./configuration.nix`, the hardware file and
+     whatever else the machine needs (`nvidia.nix` on the desktop).
+   - `configuration.nix`: bootloader, `networking.hostName`, and
+     `system.stateVersion`. Opt in to `services.getty.autologinUser` and a
+     NOPASSWD `security.sudo.extraRules` entry here if wanted; `common.nix`
+     deliberately sets neither. Add machine-only unfree packages to
+     `unfreePackages`, which concatenates with the list in `common.nix`.
+   - `hardware-configuration.nix` from `nixos-generate-config`.
+   - `home.nix` setting the `desktop.*` facts (below), `bornedj.flake.host =
+     "framework"`, and imports for host-only programs.
+   - `monitors.lua`: `hl.monitor` and workspace rules, reading
+     `host_vars.primary` and `host_vars.secondary` rather than literal
+     output names.
+3. In `home.nix`, set at least:
+
+   ```nix
+   desktop = {
+     monitors.primary = "eDP-1";
+     hyprland = { hostConfig = ./monitors.lua; laptop.enable = true; };
+     theme.default = "ocean";            # any name in themes.nix
+     quickshell.battery.enable = true;
+   };
+   ```
+
+   `monitors.secondary` stays null on a one-monitor host, and
+   `quickshell.gpu` stays null without an Nvidia GPU.
+4. Switch once with `sudo nixos-rebuild switch --flake ~/dotfiles#framework`.
+   After that the `update` alias, which builds `.#<bornedj.flake.host>`,
+   works.
+
+The same one-time step applies to the existing desktop after the rename
+from `daniel` to `desktop`: run `sudo nixos-rebuild switch --flake
+~/dotfiles#desktop`, because the installed `update` alias still points at
+`#daniel`.
 
 ## Where shared code lives
 
@@ -42,7 +146,8 @@ Rules that keep a module shareable:
 - Optional features are neutral switches (`bornedj.nvim.java.enable`,
   `bornedj.tmux.claudeStatus.enable`), never a "this is the work machine"
   flag.
-- Themes are not shared. Each host layers its own colours on top.
+- Themes are not shared. They live in the in-repo desktop layer, see
+  "Themes" below.
 - Nothing in this repo may identify the work environment. Work-only
   content lives in the consumer's own layer directory.
 
@@ -57,12 +162,13 @@ broken option or Lua interpolation fails here before a consumer sees it.
 
 Here, `flake.nix` exports `homeModules = import ./modules/home;` and passes
 `self` to home-manager through `extraSpecialArgs`. `home/daniel.nix` then
-does what any consumer does:
+does what any consumer does, with `bornedj.flake.host` supplied by the
+host's `home.nix`:
 
 ```nix
 imports = [ self.homeModules.default ... ];
 bornedj = {
-  flake = { dir = "${config.home.homeDirectory}/dotfiles"; host = "desktop"; };
+  flake.dir = "${config.home.homeDirectory}/dotfiles";
   workspace.reposDir = "${config.home.homeDirectory}/github";
   git.enable = true;
   zsh = { enable = true; generationRetention = "5d"; ... };
@@ -70,10 +176,10 @@ bornedj = {
 };
 ```
 
-Host-only remainders stay in thin files under `home/programs/` (the
-oh-my-zsh theme and Hyprland login hook in `zsh.nix`, the matugen colour
-file plus dotbar in `tmux/`, base16 plus the matugen palette loader in
-`nvim/`).
+Desktop-only remainders stay in `home/programs/` (the oh-my-zsh theme and
+Hyprland login hook in `zsh.nix`, dotbar in `tmux/`, base16 plus the matugen
+palette loader in `nvim/`). The machine's own facts come from
+`nixos/hosts/<name>/home.nix`, which `mkHost` adds to the same user.
 
 The work flake adds this repo as an input and imports the same attribute:
 
@@ -109,21 +215,129 @@ Day to day on the consumer: iterate against a local checkout with
 and after a change lands here run `nix flake update common` and switch.
 Drift can only show up as a stale `common` entry in that lock file.
 
+## Themes
+
+A theme is a pair of wallpapers. The primary image goes on the primary
+monitor, seeds the matugen palette and is the only image on a one-monitor
+host. The optional secondary image goes on the second monitor. A theme
+without a secondary shows its primary everywhere.
+
+Themes are defined in `home/programs/theme/themes.nix`:
+
+```nix
+ocean = {
+  primary = ./wallpapers/vagabond-water.jpg;
+  secondary = ./wallpapers/zoro-luffy-ocean.jpg;
+  sourceColorIndex = 1;   # which dominant colour of the primary seeds matugen
+};
+```
+
+To add one, drop the images in `home/programs/theme/wallpapers/` and add an
+entry. It then shows up in `theme-switch list`, the picker and the
+`desktop.theme.default` enum with no other change.
+
+Matugen does not run at build time. `theme-switch` runs it on demand and has
+it write each template straight to its final location, so a switch needs no
+rebuild:
+
+| Subcommand | Does |
+| --- | --- |
+| `list` | theme names |
+| `current` | the theme in effect |
+| `apply <name> [--no-reload]` | save the choice, render templates, write `hyprpaper.conf`, reload |
+| `reapply [--no-reload]` | re-render the saved theme |
+| `colors` | print the current palette |
+
+`SUPER + W` opens the Quickshell thumbnail picker, which calls
+`theme-switch apply`. The choice is stored in
+`~/.local/state/theme/current`. Every home-manager switch runs
+`theme-switch reapply --no-reload` as an activation step, so a rebuild
+picks up template changes without reverting the chosen theme. With no saved
+choice, or one naming a theme that was removed, it falls back to
+`desktop.theme.default`. The reload step re-signals tmux, nvim, ghostty and
+Hyprland, and skips any that are not running; Quickshell watches its colour
+file.
+
+The monitor names `theme-switch` needs come from `desktop.monitors` through
+a generated `~/.config/theme/host.json`; the manifest is
+`~/.config/theme/themes.json`.
+
+### Adding a themed program
+
+Add an entry to `desktop.theme.templates` from the program's module:
+
+```nix
+desktop.theme.templates.hyprlock = {
+  input = ./templates/hyprlock-colors.conf;
+  output = "~/.config/hypr/hyprlock-colors.conf";
+};
+```
+
+The `output` has to start with `~/` and point at a real, writable
+directory; matugen writes there directly. `theme/default.nix` collects every
+entry into `~/.config/matugen/config.toml` and the list of files
+`theme-switch` clears before writing. The program then has to read that
+file, and `theme-switch` needs a reload step if it should update live.
+
+## Hyprland config
+
+Hyprland loads `~/.config/hypr/hyprland.lua`, which requires modules from
+`~/.config/hypr/modules/`.
+
+- Shared, in `home/programs/hyprland/`: `hyprland.lua`, and
+  `modules/vars.lua` (programs, main mod, workspace names), `binds.lua`,
+  `rules.lua` (class to workspace), `autostart.lua` and `laptop.lua`
+  (touchpad, swipe, brightness keys; loaded when `hyprland.laptop.enable`).
+- Per host: `nixos/hosts/<name>/monitors.lua`, deployed as `modules/host.lua`
+  through `desktop.hyprland.hostConfig`. It holds the `hl.monitor` calls,
+  workspace-to-monitor rules and any window pin.
+- Generated: `modules/host-vars.lua` exposes `primary`, `secondary`,
+  `cursor_monitor` and `laptop` from the `desktop.*` options, so monitor
+  names have one source shared by Lua and `theme-switch`.
+  `modules/colors.lua` is a matugen output.
+- Generated: `modules/session.lua`. Home-manager adds an `exec-once` line to
+  `hyprland.conf` that imports the environment and starts
+  `hyprland-session.target`, but Hyprland reads `hyprland.lua` instead, so
+  that line never runs. `session.lua` runs the same commands on
+  `hyprland.start`, which is what lets hyprpaper and hypridle (both bound to
+  the target) start, and stops the target on shutdown.
+
+## Lock screen
+
+`programs.hyprlock` and `services.hypridle` live in `home/programs/hyprlock/`.
+`SUPER + SHIFT + Escape` locks. hypridle locks after 10 minutes idle, turns
+the screens off after 15, and locks before suspend. The lock screen takes
+its palette from a matugen template, with built-in defaults for when that
+file does not exist yet. `security.pam.services.hyprlock` in
+`nixos/common.nix` is required; without it hyprlock cannot authenticate and
+the session cannot be unlocked.
+
+## Known cost of runtime theming
+
+The matugen outputs are real files that `theme-switch` writes, not links
+owned by home-manager. Rolling back to a generation from before runtime
+theming therefore fails to link those files, because home-manager does not
+overwrite real files it does not own. Remove the generated files by hand
+first: `~/.config/ghostty/themes/musashi`, `~/.config/nvim/lua/matugen.lua`,
+`~/.config/tmux/tmux-colors.conf`, `~/.config/hypr/modules/colors.lua` and
+`~/.config/hypr/hyprlock-colors.conf`. Going forward is safe, since
+activation removes leftover store symlinks before matugen writes.
+
 ## How the module system ties it together
 
 ### The layers, outside in
 
 1. **The flake** (`flake.nix`) declares inputs (nixpkgs, home-manager,
    sops-nix, ...) and outputs. Two outputs matter here:
-   `nixosConfigurations.desktop`, the whole machine, built by `mkHost` with
+   `nixosConfigurations.<name>`, a whole machine, built by `mkHost` with
    `nixpkgs.lib.nixosSystem` from a list of NixOS modules; and
    `homeModules`, which is `import ./modules/home`, an attrset of
    home-manager modules other flakes can import.
-2. **NixOS** evaluates `nixos/hosts/desktop` plus
+2. **NixOS** evaluates `nixos/common.nix`, `nixos/hosts/<name>` and
    `home-manager.nixosModules.home-manager`. That module adds the
    `home-manager.users.<name>` option, and setting
    `home-manager.users.daniel.imports = [ ./home/daniel.nix
-   ./nixos/hosts/desktop/home.nix ]` starts a second, nested module
+   ./nixos/hosts/<name>/home.nix ]` starts a second, nested module
    evaluation for the user.
 3. **home-manager** evaluates `home/daniel.nix` and everything it imports,
    including `self.homeModules.default`. `extraSpecialArgs = { inherit
