@@ -1,6 +1,11 @@
-require("modules.monitor")
+local host_vars = require("modules.host-vars")
+require("modules.host")
+require("modules.rules")
 require("modules.binds")
 require("modules.autostart")
+if host_vars.laptop then
+    require("modules.laptop")
+end
 local colors = require("modules.colors")
 
 debug.disable_logs = false;
@@ -33,7 +38,7 @@ hl.config({
         },
     },
     cursor = {
-        default_monitor = "DP-6",
+        default_monitor = host_vars.cursor_monitor,
     },
     misc = {
         disable_hyprland_logo = true,

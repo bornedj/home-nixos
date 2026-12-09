@@ -14,6 +14,7 @@
 
   imports = [
     self.homeModules.default
+    ./options.nix
     ./programs/zsh.nix
     ./programs/nvim
     ./programs/tmux
@@ -21,7 +22,6 @@
     ./programs/matugen
     ./programs/ghostty
     ./programs/quickshell
-    ./programs/steam
     ./sops
     inputs.sops-nix.homeManagerModules.sops
   ];
@@ -29,7 +29,6 @@
   bornedj = {
     flake = {
       dir = "${config.home.homeDirectory}/dotfiles";
-      host = "daniel";
     };
     workspace.reposDir = "${config.home.homeDirectory}/github";
     git.enable = true;

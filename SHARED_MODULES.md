@@ -1,7 +1,7 @@
 # How the shared home-manager modules work
 
 This flake is the single source of the home-manager config that two
-machines share: this one (`.#daniel`, Hyprland desktop) and a work WSL box
+machines share: this one (`.#desktop`, Hyprland desktop) and a work WSL box
 whose private flake consumes it as a flake input. This document explains
 where shared code goes, how each flake sources it, how the Nix module
 system composes the pieces, why the setup is built this way, and how the
@@ -62,7 +62,7 @@ does what any consumer does:
 ```nix
 imports = [ self.homeModules.default ... ];
 bornedj = {
-  flake = { dir = "${config.home.homeDirectory}/dotfiles"; host = "daniel"; };
+  flake = { dir = "${config.home.homeDirectory}/dotfiles"; host = "desktop"; };
   workspace.reposDir = "${config.home.homeDirectory}/github";
   git.enable = true;
   zsh = { enable = true; generationRetention = "5d"; ... };
@@ -115,15 +115,16 @@ Drift can only show up as a stale `common` entry in that lock file.
 
 1. **The flake** (`flake.nix`) declares inputs (nixpkgs, home-manager,
    sops-nix, ...) and outputs. Two outputs matter here:
-   `nixosConfigurations.daniel`, the whole machine, built with
+   `nixosConfigurations.desktop`, the whole machine, built by `mkHost` with
    `nixpkgs.lib.nixosSystem` from a list of NixOS modules; and
    `homeModules`, which is `import ./modules/home`, an attrset of
    home-manager modules other flakes can import.
-2. **NixOS** evaluates `nixos/configuration.nix` plus
+2. **NixOS** evaluates `nixos/hosts/desktop` plus
    `home-manager.nixosModules.home-manager`. That module adds the
    `home-manager.users.<name>` option, and setting
-   `home-manager.users.daniel = import ./home/daniel.nix` starts a second,
-   nested module evaluation for the user.
+   `home-manager.users.daniel.imports = [ ./home/daniel.nix
+   ./nixos/hosts/desktop/home.nix ]` starts a second, nested module
+   evaluation for the user.
 3. **home-manager** evaluates `home/daniel.nix` and everything it imports,
    including `self.homeModules.default`. `extraSpecialArgs = { inherit
    inputs self; }` is what makes `self` and `inputs` available as module
