@@ -42,9 +42,33 @@ in
       laptop.enable = mkEnableOption "touchpad, workspace swipe and brightness keys";
     };
 
-    theme.default = mkOption {
-      type = types.str;
-      description = "Theme applied when no theme has been picked yet.";
+    theme = {
+      default = mkOption {
+        type = types.enum (builtins.attrNames (import ./programs/theme/themes.nix));
+        description = "Theme applied when no theme has been picked yet.";
+      };
+      templates = mkOption {
+        type = types.attrsOf (
+          types.submodule {
+            options = {
+              input = mkOption {
+                type = types.path;
+                description = "Matugen template.";
+              };
+              output = mkOption {
+                type = types.str;
+                example = "~/.config/ghostty/themes/musashi";
+                description = ''
+                  Final location of the rendered template, `~` for the home
+                  directory. theme-switch has matugen write here directly.
+                '';
+              };
+            };
+          }
+        );
+        default = { };
+        description = "Files rendered with the active theme's colours.";
+      };
     };
 
     quickshell = {

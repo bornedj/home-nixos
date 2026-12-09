@@ -19,7 +19,7 @@
     ./programs/nvim
     ./programs/tmux
     ./programs/hyprland
-    ./programs/matugen
+    ./programs/theme
     ./programs/ghostty
     ./programs/quickshell
     ./sops
