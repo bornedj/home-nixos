@@ -15,7 +15,6 @@ end
 -- Main entrypoint on matugen reloads
 local function auxiliary_function()
   -- Load the matugen style file to get all the new colors
-  local matugen_path = os.getenv("HOME") .. "/.config/nvim/generated.lua"
   source_matugen()
 
   -- Any other options you wish to set upon matugen reloads can also go here!
