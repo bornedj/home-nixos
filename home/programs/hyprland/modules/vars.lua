@@ -8,10 +8,6 @@ module.music = "cider-2"
 module.discord = "discord"
 module.steam = "steam"
 
--- monitors
-module.sceptre_output = "DP-4"
-module.benq_output = "DP-5"
-
 -- workspace names
 module.workspace = {
     browser = "browser",

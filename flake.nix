@@ -36,6 +36,34 @@
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
       lib = nixpkgs.lib;
+
+      # A host directory owns the machine's system config (default.nix) and
+      # the home-manager facts that depend on its hardware (home.nix); the
+      # user config in home/ is shared by every host.
+      mkHost =
+        name:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = with inputs; {
+            inherit zen-browser;
+            inherit matugen;
+            inherit quickshell;
+          };
+          modules = [
+            ./nixos/hosts/${name}
+
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+
+              home-manager.users.daniel.imports = [
+                ./home/daniel.nix
+                ./nixos/hosts/${name}/home.nix
+              ];
+              home-manager.extraSpecialArgs = { inherit inputs self; };
+            }
+          ];
+        };
     in
     {
       # Shared home-manager modules, also consumed by other hosts as a flake
@@ -43,25 +71,7 @@
       homeModules = import ./modules/home;
 
       nixosConfigurations = {
-        daniel = nixpkgs.lib.nixosSystem {
-          specialArgs = with inputs; {
-            inherit zen-browser;
-            inherit matugen;
-            inherit quickshell;
-          };
-          modules = [
-            ./nixos/configuration.nix
-
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-
-              home-manager.users.daniel = import ./home/daniel.nix;
-              home-manager.extraSpecialArgs = { inherit inputs self; };
-            }
-          ];
-        };
+        desktop = mkHost "desktop";
       };
 
       # Evaluates the shared modules with every feature switched on, away from

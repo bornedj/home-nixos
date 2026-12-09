@@ -1,5 +1,15 @@
-{ ... }:
+{ config, lib, ... }:
 
+let
+  cfg = config.desktop;
+  # Monitor names have one source (desktop.monitors) for Lua and the theme
+  # switcher alike.
+  hostVars = lib.generators.toLua { } {
+    inherit (cfg.monitors) primary secondary;
+    cursor_monitor = cfg.hyprland.cursorMonitor;
+    laptop = cfg.hyprland.laptop.enable;
+  };
+in
 {
   wayland.windowManager.hyprland = {
       enable = true;
@@ -19,6 +29,14 @@
   home.file.".config/hypr/modules" = {
       source = ./modules;
       recursive = true;
+      force = true;
+  };
+  home.file.".config/hypr/modules/host.lua" = {
+      source = cfg.hyprland.hostConfig;
+      force = true;
+  };
+  home.file.".config/hypr/modules/host-vars.lua" = {
+      text = "return ${hostVars}\n";
       force = true;
   };
 
