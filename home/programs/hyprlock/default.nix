@@ -2,7 +2,9 @@
 
 let
   hyprctl = lib.getExe' config.wayland.windowManager.hyprland.package "hyprctl";
-  colorsFile = "${config.home.homeDirectory}/.config/hypr/hyprlock-colors.conf";
+  colorsOutput = "~/.config/hypr/hyprlock-colors.conf";
+  colorsFile = "${config.home.homeDirectory}/${lib.removePrefix "~/" colorsOutput}";
+  loginctl = "${pkgs.systemd}/bin/loginctl";
   lockCmd = "${lib.getExe' pkgs.procps "pidof"} hyprlock || ${lib.getExe config.programs.hyprlock.package}";
   dpms = action: "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
   font = "Maple Mono NF";
@@ -13,7 +15,7 @@ in
   # line so the lock screen still renders when that file is missing or stale.
   desktop.theme.templates.hyprlock = {
     input = ./templates/hyprlock-colors.conf;
-    output = "~/.config/hypr/hyprlock-colors.conf";
+    output = colorsOutput;
   };
 
   programs.hyprlock = {
@@ -36,15 +38,13 @@ in
 
       animations = {
         enabled = true;
-        fade_in = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
-        fade_out = {
-          duration = 300;
-          bezier = "easeOutQuint";
-        };
       };
+
+      bezier = [ "easeOutQuint, 0.22, 1, 0.36, 1" ];
+      animation = [
+        "fadeIn, 1, 3, easeOutQuint"
+        "fadeOut, 1, 3, easeOutQuint"
+      ];
 
       background = [
         {
@@ -108,14 +108,14 @@ in
     settings = {
       general = {
         lock_cmd = lockCmd;
-        before_sleep_cmd = "loginctl lock-session";
+        before_sleep_cmd = "${loginctl} lock-session";
         after_sleep_cmd = dpms "on";
       };
 
       listener = [
         {
           timeout = 600;
-          on-timeout = lockCmd;
+          on-timeout = "${loginctl} lock-session";
         }
         {
           timeout = 900;
