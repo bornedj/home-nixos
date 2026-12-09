@@ -244,7 +244,7 @@ rebuild:
 | --- | --- |
 | `list` | theme names |
 | `current` | the theme in effect |
-| `apply <name> [--no-reload]` | save the choice, render, set wallpapers, reload |
+| `apply <name> [--no-reload]` | save, render, set wallpapers, reload |
 | `reapply [--no-reload]` | re-render the saved theme |
 | `colors` | print the current palette |
 
