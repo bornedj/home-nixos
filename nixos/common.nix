@@ -9,18 +9,17 @@
 }:
 
 {
-  options.nixpkgs.allowedUnfree = lib.mkOption {
+  # Top-level rather than under nixpkgs.* so it cannot clash with a future
+  # upstream option. A list so each module allows the packages it brings in.
+  options.unfreePackages = lib.mkOption {
     type = lib.types.listOf lib.types.str;
     default = [ ];
-    description = ''
-      Unfree package names. A list option so each module can allow the
-      packages it brings in, instead of one central list.
-    '';
+    description = "Names of unfree packages allowed by allowUnfreePredicate.";
   };
 
   config = {
-    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) config.nixpkgs.allowedUnfree;
-    nixpkgs.allowedUnfree = [
+    nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) config.unfreePackages;
+    unfreePackages = [
       "discord"
       "discord-unwrapped"
       "cider-2"
@@ -85,18 +84,6 @@
       options = "--delete-older-than 1w";
     };
 
-    security.sudo.extraRules = [
-      {
-        users = [ "daniel" ];
-        commands = [
-          {
-            command = "ALL";
-            options = [ "NOPASSWD" ];
-          }
-        ];
-      }
-    ];
-
     environment.systemPackages = with pkgs; [
       vim
       git
@@ -110,7 +97,6 @@
       pavucontrol
     ];
 
-    services.getty.autologinUser = "daniel";
     programs.hyprland.enable = true;
     # hyprlock authenticates through PAM and cannot unlock without a service
     security.pam.services.hyprlock = { };

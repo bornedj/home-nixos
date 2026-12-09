@@ -29,16 +29,4 @@
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  # nvidia setup
-  hardware.graphics.enable = true;
-  services.xserver.videoDrivers = ["nvidia"];
-  nixpkgs.allowedUnfree = [ "nvidia-x11" "nvidia-settings" "nvidia-kernel-modules" ];
-  hardware.nvidia = {
-      modesetting.enable = true;
-      powerManagement.enable = false;
-      powerManagement.finegrained = false;
-      open = false;
-      nvidiaSettings = true;
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
-  };
 }
