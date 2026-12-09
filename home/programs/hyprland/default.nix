@@ -1,14 +1,30 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 
 let
   cfg = config.desktop;
-  # Monitor names have one source (desktop.monitors) for Lua and the theme
-  # switcher alike.
   hostVars = lib.generators.toLua { } {
     inherit (cfg.monitors) primary secondary;
     cursor_monitor = cfg.hyprland.cursorMonitor;
     laptop = cfg.hyprland.laptop.enable;
   };
+  systemd = config.wayland.windowManager.hyprland.systemd;
+  # Hyprland loads hyprland.lua, so the exec-once line home-manager writes to
+  # hyprland.conf never runs. Without it hyprland-session.target stays
+  # inactive and services bound to it (hyprpaper) never start.
+  sessionStart = lib.concatStringsSep " && " (
+    [
+      "${pkgs.dbus}/bin/dbus-update-activation-environment --systemd ${lib.concatStringsSep " " systemd.variables}"
+    ]
+    ++ systemd.extraCommands
+  );
+  sessionLua = ''
+    hl.on("hyprland.start", function ()
+        hl.exec_cmd(${lib.generators.toLua { } sessionStart})
+    end)
+    hl.on("hyprland.shutdown", function ()
+        hl.exec_cmd("systemctl --user stop hyprland-session.target")
+    end)
+  '';
 in
 {
   wayland.windowManager.hyprland = {
@@ -37,6 +53,11 @@ in
   };
   home.file.".config/hypr/modules/host-vars.lua" = {
       text = "return ${hostVars}\n";
+      force = true;
+  };
+
+  home.file.".config/hypr/modules/session.lua" = {
+      text = sessionLua;
       force = true;
   };
 
