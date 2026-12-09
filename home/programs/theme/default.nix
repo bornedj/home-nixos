@@ -97,11 +97,12 @@ in
 
   # After linkGeneration, because on the first switch the outputs are still
   # store symlinks from the previous generation and only linkGeneration
-  # removes them. Failing the activation is deliberate: matugen on a store
-  # image is deterministic, so a failure is a template bug that should not
-  # ship silently with stale colours.
-  home.activation.theme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    run ${lib.getExe themeSwitch} reapply --no-reload
+  # removes them; before reloadSystemd so hyprpaper.conf exists when the
+  # service restarts. Colours are cosmetic, so a failure warns instead of
+  # leaving the rest of the activation undone.
+  home.activation.theme = lib.hm.dag.entryBetween [ "reloadSystemd" "onFilesChange" ] [ "linkGeneration" ] ''
+    run ${lib.getExe themeSwitch} reapply --no-reload \
+      || warnEcho "theme-switch failed; the previous theme files stay in place"
   '';
 
   programs.zsh.initContent = ''

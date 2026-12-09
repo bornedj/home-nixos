@@ -96,7 +96,8 @@ reload() {
     while read -r monitor image; do
       hyprctl hyprpaper wallpaper "$monitor,$image,cover" >/dev/null 2>&1 || true
     done < <(wallpaper_assignments "$name")
-    hyprctl reload >/dev/null 2>&1 || true
+    # No `hyprctl reload`: Hyprland reloads itself when matugen rewrites the
+    # required colors.lua, and a reload starts a fresh Lua state.
   fi
 
   if tmux has-session 2>/dev/null; then
@@ -116,17 +117,9 @@ apply() {
   generate "$name"
   mkdir -p "$state_dir"
   printf '%s\n' "$name" >"$state_dir/current"
-  if [ "$reload_after" = yes ]; then
+  if [ "$reload_after" = true ]; then
     reload "$name"
   fi
-}
-
-parse_reload_flag() {
-  case "${1:-}" in
-    "") echo yes ;;
-    --no-reload) echo no ;;
-    *) usage ;;
-  esac
 }
 
 case "${1:-}" in
@@ -137,16 +130,28 @@ case "${1:-}" in
     current_theme
     ;;
   apply)
-    [ $# -ge 2 ] || usage
+    [ $# -ge 2 ] && [ $# -le 3 ] || usage
+    reload_after=true
+    case "${3:-}" in
+      "") ;;
+      --no-reload) reload_after=false ;;
+      *) usage ;;
+    esac
     if ! has_theme "$2"; then
       echo "theme-switch: unknown theme '$2' (known: $(jq -r 'keys | join(", ")' "$themes"))" >&2
       exit 1
     fi
-    apply "$2" "$(parse_reload_flag "${3:-}")"
+    apply "$2" "$reload_after"
     ;;
   reapply)
-    name=$(current_theme)
-    apply "$name" "$(parse_reload_flag "${2:-}")"
+    [ $# -le 2 ] || usage
+    reload_after=true
+    case "${2:-}" in
+      "") ;;
+      --no-reload) reload_after=false ;;
+      *) usage ;;
+    esac
+    apply "$(current_theme)" "$reload_after"
     ;;
   colors)
     run_matugen "$(current_theme)" --dry-run --show-colors
