@@ -20,6 +20,7 @@
     ./programs/tmux
     ./programs/hyprland
     ./programs/theme
+    ./programs/hyprlock
     ./programs/ghostty
     ./programs/quickshell
     ./sops

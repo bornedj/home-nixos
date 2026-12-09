@@ -3,6 +3,7 @@ pragma Singleton
 import Quickshell.Io
 import Quickshell
 import QtQuick
+import "../"
 
 Singleton {
     property string usage: "0%"
@@ -15,12 +16,12 @@ Singleton {
                 usage = data.trim()
             }
         }
-        Component.onCompleted: running = true
+        Component.onCompleted: running = HostConfig.gpu
     }
 
     Timer {
         interval: 2000
-        running: true
+        running: HostConfig.gpu
         repeat: true
         onTriggered: gpuProc.running = true
     }
