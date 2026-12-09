@@ -49,6 +49,7 @@
             inherit quickshell;
           };
           modules = [
+            ./nixos/common.nix
             ./nixos/hosts/${name}
 
             home-manager.nixosModules.home-manager
