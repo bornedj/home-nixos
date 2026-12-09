@@ -1,12 +1,28 @@
 { ... }:
 
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./nvidia.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "desktop";
+
+  services.getty.autologinUser = "daniel";
+  security.sudo.extraRules = [
+    {
+      users = [ "daniel" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 
   programs.steam = {
     enable = true;
@@ -14,7 +30,7 @@
     dedicatedServer.openFirewall = true;
     localNetworkGameTransfers.openFirewall = true;
   };
-  nixpkgs.allowedUnfree = [
+  unfreePackages = [
     "steam"
     "steam-original"
     "steam-unwrapped"
