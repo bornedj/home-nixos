@@ -56,7 +56,7 @@ in
                 description = "Matugen template.";
               };
               output = mkOption {
-                type = types.str;
+                type = types.strMatching "~/.+";
                 example = "~/.config/ghostty/themes/musashi";
                 description = ''
                   Final location of the rendered template, `~` for the home
