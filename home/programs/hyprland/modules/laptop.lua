@@ -1,4 +1,5 @@
--- hl.config merges per key, so this adds to the input table in hyprland.lua
+-- Separate leaf keys, so the later hl.config in hyprland.lua does not clobber
+-- them
 hl.config({
     input = {
         touchpad = {
