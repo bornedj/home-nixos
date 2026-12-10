@@ -1,7 +1,9 @@
 keys: 
   - &daniel age1pr6q5m56rdjsuthlylncsddyqk335fuq5vx850rg6zth5hs7xv0qexkkym
+  - &framework age17txlkl050qksvjrtu7twt937qyyeyg3dyy2qegsyzqyt250v8epqxhk7gq
 creation_rules: 
   - path_regex: .(yaml|json|env|ini)$
     key_groups:
       - age: 
         - *daniel
+        - *framework
