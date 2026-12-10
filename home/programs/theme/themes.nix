@@ -10,4 +10,9 @@
     secondary = ./wallpapers/zoro-luffy-ocean.jpg;
     sourceColorIndex = 1;
   };
+
+  eclipse = {
+      primary = ./wallpapers/berserk-eclipse.png;
+      sourceColorIndex = 3;
+  };
 }
