@@ -14,7 +14,6 @@ hl.monitor({
 hl.workspace_rule({
     workspace = "1",
     monitor = host_vars.primary,
-    default = true,
     default_name = vars.workspace.browser
 })
 hl.workspace_rule({
@@ -31,6 +30,7 @@ hl.workspace_rule({
     workspace = "6",
     monitor = host_vars.primary,
     default_name = vars.workspace.terminal,
+    default = true,
     persistent = true
 })
 hl.workspace_rule({
