@@ -55,6 +55,18 @@
       pulse.enable = true;
     };
 
+    security.sudo.extraRules = [
+        {
+          users = [ "daniel" ];
+          commands = [
+            {
+              command = "ALL";
+              options = [ "NOPASSWD" ];
+            }
+          ];
+        }
+    ];
+
     users.users.daniel = {
       isNormalUser = true;
       description = "Daniel borne";

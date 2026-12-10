@@ -12,17 +12,6 @@
   networking.hostName = "desktop";
 
   services.getty.autologinUser = "daniel";
-  security.sudo.extraRules = [
-    {
-      users = [ "daniel" ];
-      commands = [
-        {
-          command = "ALL";
-          options = [ "NOPASSWD" ];
-        }
-      ];
-    }
-  ];
 
   programs.steam = {
     enable = true;
