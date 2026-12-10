@@ -74,8 +74,8 @@ in
 
   desktop.theme.templates = {
     ghostty = {
-      input = ./templates/musashi;
-      output = "~/.config/ghostty/themes/musashi";
+      input = ./templates/ghostty;
+      output = "~/.config/ghostty/themes/ghostty";
     };
     nvim = {
       input = ./templates/nvim-colors.lua;

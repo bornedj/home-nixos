@@ -5,7 +5,7 @@
       enableZshIntegration = true;
       installVimSyntax = true;
       settings = {
-          theme = "musashi";
+          theme = "ghostty";
           cursor-style = "block";
           shell-integration-features = "no-cursor";
       };
