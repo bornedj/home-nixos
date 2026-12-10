@@ -1,73 +1,46 @@
+-- matugen's own base16 accents are sampled from the image, so a dark,
+-- low-chroma wallpaper yields accents as dark as the background. The Material
+-- roles are tuned for contrast against a dark surface, so base16 is built from
+-- those instead.
 require('base16-colorscheme').setup({
-  base00 = "{{base16.base00.default.hex}}",
-  base01 = "{{base16.base01.default.hex}}",
-  base02 = "{{base16.base02.default.hex}}",
-  base03 = "{{base16.base03.default.hex}}",
-  base04 = "{{base16.base04.default.hex}}",
-  base05 = "{{base16.base05.default.hex}}",
-  base06 = "{{base16.base06.default.hex}}",
-  base07 = "{{base16.base07.default.hex}}",
+  base00 = "{{colors.surface.default.hex}}",
+  base01 = "{{colors.surface_container.default.hex}}",
+  base02 = "{{colors.surface_container_highest.default.hex}}",
+  base03 = "{{colors.outline.default.hex}}",
+  base04 = "{{colors.on_surface_variant.default.hex}}",
+  base05 = "{{colors.on_surface.default.hex}}",
+  base06 = "{{colors.secondary_fixed.default.hex}}",
+  base07 = "{{colors.primary_fixed.default.hex}}",
 
-  base08 = "{{base16.base08.default.hex}}",
-  base09 = "{{base16.base09.default.hex}}",
-  base0A = "{{base16.base0a.default.hex}}",
-  base0B = "{{base16.base0b.default.hex}}",
-  base0C = "{{base16.base0c.default.hex}}",
-  base0D = "{{base16.base0d.default.hex}}",
-  base0E = "{{base16.base0e.default.hex}}",
-  base0F = "{{base16.base0f.default.hex}}",
+  base08 = "{{colors.error.default.hex}}",
+  base09 = "{{colors.primary_fixed.default.hex}}",
+  base0A = "{{colors.secondary.default.hex}}",
+  base0B = "{{colors.tertiary.default.hex}}",
+  base0C = "{{colors.tertiary_fixed.default.hex}}",
+  base0D = "{{colors.primary.default.hex}}",
+  base0E = "{{colors.secondary_fixed.default.hex}}",
+  base0F = "{{colors.on_surface_variant.default.hex}}",
 })
 
--- We first theme base16, but we also need to fix some other colors that don't
--- contrast well by default
-
--- Helper function to set multiple highlight groups at once
-local function set_hl_mutliple(groups, value)
-  for _, v in pairs(groups) do
-    vim.api.nvim_set_hl(0, v, value)
+local function set_hl_multiple(groups, value)
+  for _, group in pairs(groups) do
+    vim.api.nvim_set_hl(0, group, value)
   end
 end
 
--- Make selected text stand out more
 vim.api.nvim_set_hl(0, 'Visual', {
   bg = '{{colors.primary_container.default.hex}}',
-  fg = '{{colors.on_primary_container.default.hex}}', -- normal text contrast
+  fg = '{{colors.on_primary_container.default.hex}}',
 })
 
--- Make "string" text contrast better
-set_hl_mutliple({ 'String', 'TSString' }, {
-  bg = '{{colors.tertiary.default.hex}}',
-  fg = '{{colors.tertiary.default.hex}}',
-})
-
--- Grey out comments
-set_hl_mutliple({ 'TSComment', 'Comment' }, {
-  fg = '{{base16.base03.default.hex}}',
+set_hl_multiple({ 'Comment', '@comment' }, {
+  fg = '{{colors.outline.default.hex}}',
   italic = true,
 })
 
--- Color in other highlight groups as you see fit!
-
-set_hl_mutliple({ 'TSMethod', 'Method' }, {
-  fg = '{{colors.tertiary.default.hex}}',
+-- Transparent so the terminal's own background shows through.
+set_hl_multiple({ 'Normal', 'NormalFloat', 'SignColumn' }, {
+  fg = '{{colors.on_surface.default.hex}}',
+  bg = 'none',
 })
-
-set_hl_mutliple({ 'TSFunction', 'Function' }, {
-  fg = '{{colors.primary.default.hex}}',
-})
-
-set_hl_mutliple({ 'Keyword', 'TSKeyword', 'TSKeywordFunction', 'TSRepeat' }, {
-  fg = '{{colors.inverse_primary.default.hex}}',
-})
-
-vim.cmd("highlight clear")
-
--- transparent backgrounds
-set_hl_mutliple({ "Normal", "NormalFloat", "SignColumn"}, {
-    fg = "{{base16.base05.default.hex}}",
-    bg = "none"
-})
-
--- UI accents
-vim.api.nvim_set_hl(0, "CursorLine", { bg = "none" })
-
+vim.api.nvim_set_hl(0, 'CursorLine', { bg = 'none' })
