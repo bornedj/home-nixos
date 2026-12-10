@@ -73,6 +73,7 @@
 
       nixosConfigurations = {
         desktop = mkHost "desktop";
+        framework = mkHost "framework";
       };
 
       # Evaluates the shared modules with every feature switched on, away from

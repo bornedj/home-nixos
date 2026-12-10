@@ -12,6 +12,6 @@
     hyprland.hostConfig = ./monitors.lua;
     hyprland.laptop.enable = true;
     theme.default = "ocean";
-    quickshell.battery.enable = "true";
+    quickshell.battery.enable = true;
   };
 }
