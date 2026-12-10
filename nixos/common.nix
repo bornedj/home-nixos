@@ -19,12 +19,24 @@
 
   config = {
     nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) config.unfreePackages;
+    programs.steam = {
+        enable = true;
+        remotePlay.openFirewall = true;
+        dedicatedServer.openFirewall = true;
+        localNetworkGameTransfers.openFirewall = true;
+    };
+
     unfreePackages = [
       "discord"
       "discord-unwrapped"
       "cider-2"
       "widevine-cdm"
       "copilot.vim"
+      "steam"
+      "steam-original"
+      "steam-unwrapped"
+      "steam-run"
+      "steamcmd"
     ];
 
     networking.networkmanager.enable = true;
