@@ -11,7 +11,7 @@
     };
     hyprland.hostConfig = ./monitors.lua;
     hyprland.laptop.enable = true;
-    theme.default = "ocean";
+    theme.default = "eclipse";
     quickshell.battery.enable = true;
   };
 }
