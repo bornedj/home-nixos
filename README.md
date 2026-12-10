@@ -88,6 +88,12 @@ minutes idle and turns the screens off after 15.
     - [x] clock
     - [x] workspace selector
     - [ ] power icon with drawer
+        - make the icons dynamic with the theme.
+          [mdi-cli](https://github.com/arnellebalane/mdi-cli) is a cli for
+          generating material design icons. I should be able to use this to
+          generate the icons. Would probably be best to do them on a nix build
+          and write the files as symlinks. QS can use the symlinks for their
+          paths. This lets the icons color swap with the theme picker.
     - [ ] newtork
     - [ ] volume controls
 - [ ] setup screensharing
