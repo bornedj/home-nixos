@@ -95,7 +95,6 @@ minutes idle and turns the screens off after 15.
           and write the files as symlinks. QS can use the symlinks for their
           paths. This lets the icons color swap with the theme picker.
     - [ ] newtork
-    - [ ] volume controls
 - [ ] setup screensharing
 - [x] setup screenshotting
 - [x] matugen setup
