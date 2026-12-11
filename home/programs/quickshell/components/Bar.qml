@@ -95,10 +95,11 @@ Scope {
                                 color: Colors.md3.primary
                                 text: "Restart "
                             }
-                            Image {
-                                source: "../assets/restart.svg"
-                                fillMode: Image.PreserveAspectCrop
-                                scale: 0.8
+                            Text {
+                                font.family: "Material Symbols Outlined"
+                                font.pixelSize: 20
+                                text: "restart_alt"
+                                color: Colors.md3.primary
                             }
                             MouseArea {
                                 anchors.fill: parent
@@ -116,10 +117,11 @@ Scope {
                                 color: Colors.md3.tertiary
                                 text: "Shutdown"
                             }
-                            Image {
-                                source: "../assets/power.svg"
-                                fillMode: Image.PreserveAspectCrop
-                                scale: 0.8
+                            Text {
+                                font.family: "Material Symbols Outlined"
+                                font.pixelSize: 20
+                                text: "power_settings_new"
+                                color: Colors.md3.tertiary
                             }
                             MouseArea {
                                 anchors.fill: parent

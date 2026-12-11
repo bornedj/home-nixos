@@ -135,6 +135,6 @@
     # hyprlock authenticates through PAM and cannot unlock without a service
     security.pam.services.hyprlock = { };
 
-    fonts.packages = with pkgs; [ maple-mono.NF-unhinted ];
+    fonts.packages = with pkgs; [ maple-mono.NF-unhinted material-symbols ];
   };
 }
