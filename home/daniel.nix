@@ -78,6 +78,7 @@
     # music
     cider-2
     grim
+    (callPackage ./pkgs/gifterm.nix {})
   ];
 
   programs.discord = {
