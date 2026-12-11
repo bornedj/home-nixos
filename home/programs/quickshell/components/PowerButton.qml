@@ -17,10 +17,11 @@ WrapperRectangle {
     
     margin: 5
 
-    Image {
-        source: "../assets/power-tray.svg"
-        fillMode: Image.PreserveAspectCrop
-        scale: 0.8
+    Text {
+        font.family: "Material Symbols Outlined"
+        font.pixelSize: 20
+        text: "settings_power"
+        color: Colors.md3.tertiary
 
         MouseArea {
             anchors.fill: parent
