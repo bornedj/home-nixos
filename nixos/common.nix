@@ -56,6 +56,15 @@
       LC_TIME = "en_US.UTF-8";
     };
 
+    services.displayManager.ly = {
+      enable = true;
+      settings = {
+          animation = "doom";
+
+          bigclock = true;
+          hide_borders = true;
+      };
+    };
     services.printing.enable = true;
 
     services.pulseaudio.enable = false;
@@ -119,6 +128,7 @@
       quickshell.packages.${pkgs.stdenv.hostPlatform.system}.default
       fd
       pavucontrol
+      ly
     ];
 
     programs.hyprland.enable = true;
