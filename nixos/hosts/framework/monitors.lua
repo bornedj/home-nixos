@@ -45,5 +45,5 @@ hl.workspace_rule({
     persistent = true
 })
 
-hl.workspace_rule({ workspace = "9", monitor = host_vars.primary })
-hl.workspace_rule({ workspace = "10", monitor = host_vars.primary })
+hl.workspace_rule({ workspace = "9", monitor = host_vars.primary, default_name = vars.workspace.alsa_scarlett })
+hl.workspace_rule({ workspace = "10", monitor = host_vars.primary, default_name = vars.workspace.ardour })
