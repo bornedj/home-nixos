@@ -9,7 +9,6 @@
 }:
 
 let
-    # audio interface setup
     focusrite = {
         packages = with pkgs; [
             scarlett2
