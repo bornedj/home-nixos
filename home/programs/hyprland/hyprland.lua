@@ -17,6 +17,8 @@ hl.config({
     input = {
         follow_mouse = 1,
         focus_on_close = 2, -- most recently used active window
+
+        sensitivity = host_vars.sensitivity
     },
     general = {
         gaps_in = 5,

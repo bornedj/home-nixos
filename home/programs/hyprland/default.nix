@@ -6,6 +6,7 @@ let
     inherit (cfg.monitors) primary secondary;
     cursor_monitor = cfg.hyprland.cursorMonitor;
     laptop = cfg.hyprland.laptop.enable;
+    sensitivity = cfg.hyprland.sensitivity;
   };
   systemd = config.wayland.windowManager.hyprland.systemd;
   # Hyprland loads hyprland.lua, so the exec-once line home-manager writes to
