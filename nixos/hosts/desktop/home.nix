@@ -11,7 +11,7 @@
       secondary = "DP-5";
     };
     hyprland.hostConfig = ./monitors.lua;
-    theme.default = "ocean";
+    theme.default = "water";
     quickshell.gpu = "nvidia";
   };
 }

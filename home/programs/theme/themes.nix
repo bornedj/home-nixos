@@ -5,7 +5,7 @@
 # (the source color is the sourceColorIndex-th most dominant color in it).
 # A theme without a secondary image shows its primary one on every monitor.
 {
-  ocean = {
+  water = {
     primary = ./wallpapers/vagabond-water.jpg;
     secondary = ./wallpapers/zoro-luffy-ocean.jpg;
     sourceColorIndex = 1;
