@@ -129,6 +129,10 @@
       fd
       pavucontrol
       ly
+
+      # audio interface setup
+      scarlett2 # firmware
+      alsa-scarlett-gui
     ];
 
     programs.hyprland.enable = true;
