@@ -7,6 +7,8 @@ module.browser = "zen"
 module.music = "cider-2"
 module.discord = "discord"
 module.steam = "steam"
+module.ardour = "(?i)ardour"
+module.alsa_scarlett = "alsa-scarlett-gui"
 
 -- workspace names
 module.workspace = {
@@ -15,6 +17,8 @@ module.workspace = {
     terminal = "terminal",
     steam = module.steam,
     music = "music",
+    ardour = "ardour",
+    alsa_scarlett = "alsa_scarlett",
 }
 
 -- MAIN MOD

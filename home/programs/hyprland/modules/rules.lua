@@ -11,3 +11,11 @@ hl.window_rule({
     fullscreen = true,
     decorate = false,
 })
+hl.window_rule({
+    match = {class = vars.ardour},
+    workspace = vars.workspace.ardour,
+})
+hl.window_rule({
+    match = {class = vars.alsa_scarlett},
+    workspace = vars.workspace.alsa_scarlett,
+})
