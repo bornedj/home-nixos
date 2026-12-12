@@ -52,7 +52,7 @@ in
               };
               output = mkOption {
                 type = types.strMatching "~/.+";
-                example = "~/.config/ghostty/themes/musashi";
+                example = "~/.config/ghostty/themes/ghostty";
                 description = ''
                   Final location of the rendered template, `~` for the home
                   directory. theme-switch has matugen write here directly.

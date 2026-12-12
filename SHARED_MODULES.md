@@ -318,7 +318,7 @@ The matugen outputs are real files that `theme-switch` writes, not links
 owned by home-manager. Rolling back to a generation from before runtime
 theming therefore fails to link those files, because home-manager does not
 overwrite real files it does not own. Remove the generated files by hand
-first: `~/.config/ghostty/themes/musashi`, `~/.config/nvim/lua/matugen.lua`,
+first: `~/.config/ghostty/themes/ghostty`, `~/.config/nvim/lua/matugen.lua`,
 `~/.config/tmux/tmux-colors.conf`, `~/.config/hypr/modules/colors.lua` and
 `~/.config/hypr/hyprlock-colors.conf`. Going forward is safe, since
 activation removes leftover store symlinks before matugen writes.
