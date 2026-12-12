@@ -14,6 +14,7 @@ hl.window_rule({
 hl.window_rule({
     match = {class = vars.ardour},
     workspace = "name:" .. vars.workspace.ardour,
+    float = false,
 })
 hl.window_rule({
     match = {class = vars.alsa_scarlett},
