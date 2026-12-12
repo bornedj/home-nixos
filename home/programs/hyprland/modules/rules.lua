@@ -13,9 +13,9 @@ hl.window_rule({
 })
 hl.window_rule({
     match = {class = vars.ardour},
-    workspace = vars.workspace.ardour,
+    workspace = "name:" .. vars.workspace.ardour,
 })
 hl.window_rule({
     match = {class = vars.alsa_scarlett},
-    workspace = vars.workspace.alsa_scarlett,
+    workspace = "name:" .. vars.workspace.alsa_scarlett,
 })
