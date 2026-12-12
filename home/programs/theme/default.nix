@@ -98,7 +98,7 @@ in
   # After linkGeneration, because on the first switch the outputs are still
   # store symlinks from the previous generation and only linkGeneration
   # removes them; before reloadSystemd so hyprpaper.conf exists when the
-  # service restarts. Colours are cosmetic, so a failure warns instead of
+  # service restarts. Colors are cosmetic, so a failure warns instead of
   # leaving the rest of the activation undone.
   home.activation.theme = lib.hm.dag.entryBetween [ "reloadSystemd" "onFilesChange" ] [ "linkGeneration" ] ''
     run ${lib.getExe themeSwitch} reapply --no-reload \

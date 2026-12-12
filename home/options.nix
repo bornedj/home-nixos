@@ -67,7 +67,7 @@ in
           }
         );
         default = { };
-        description = "Files rendered with the active theme's colours.";
+        description = "Files rendered with the active theme's colors.";
       };
     };
 
