@@ -78,6 +78,7 @@
     # music
     cider-2
     grim
+    ardour
     (callPackage ./pkgs/gifterm.nix {})
   ];
 
