@@ -13,7 +13,8 @@ hl.monitor({
 hl.workspace_rule({
     workspace = "1",
     monitor = host_vars.primary,
-    default_name = vars.workspace.browser
+    default_name = vars.workspace.browser,
+    persistent = true,
 })
 hl.workspace_rule({
     workspace = "2",
@@ -45,5 +46,5 @@ hl.workspace_rule({
     persistent = true
 })
 
-hl.workspace_rule({ workspace = "9", monitor = host_vars.primary, default_name = vars.workspace.alsa_scarlett })
-hl.workspace_rule({ workspace = "10", monitor = host_vars.primary, default_name = vars.workspace.ardour })
+hl.workspace_rule({ workspace = "9", monitor = host_vars.primary, default_name = vars.workspace.alsa_scarlett, persistent = true, })
+hl.workspace_rule({ workspace = "10", monitor = host_vars.primary, default_name = vars.workspace.ardour, persistent = true, })
