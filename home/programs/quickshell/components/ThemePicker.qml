@@ -171,7 +171,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: "hjkl move   enter apply   esc close"
-                        color: root.textMuted
+                        color: root.text
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 12
@@ -183,7 +183,7 @@ Scope {
                     anchors.centerIn: parent
                     visible: root.themes.length === 0
                     text: "No themes found"
-                    color: root.textMuted
+                    color: root.text
                     font {
                         family: "Maple Mono NF"
                         pixelSize: 14
