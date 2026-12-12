@@ -1,10 +1,5 @@
 # Host facts the shared desktop layer under home/ reads. Each machine sets
 # these in nixos/hosts/<name>/home.nix.
-#
-# These are declared here, not in modules/home/, on purpose: modules/home/ is
-# the cross-repo export (`homeModules`) and its options must make sense on any
-# machine that imports it. A Hyprland desktop with named monitors only exists
-# in this repo, so these options stay in-repo and are not exported.
 { config, lib, ... }:
 
 let
