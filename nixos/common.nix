@@ -8,6 +8,18 @@
   ...
 }:
 
+let
+    # audio interface setup
+    focusrite = {
+        packages = with pkgs; [
+            scarlett2
+            alsa-scarlett-gui
+        ];
+        vars = {
+            SCARLETT2_FIRMWARE_DIR = "${pkgs.scarlett2}/share/firmware";
+        };
+    };
+in
 {
   # Top-level rather than under nixpkgs.* so it cannot clash with a future
   # upstream option. A list so each module allows the packages it brings in.
@@ -117,6 +129,8 @@
       options = "--delete-older-than 1w";
     };
 
+    environment.variables = {} // focusrite.vars;
+
     environment.systemPackages = with pkgs; [
       vim
       git
@@ -129,11 +143,7 @@
       fd
       pavucontrol
       ly
-
-      # audio interface setup
-      scarlett2 # firmware
-      alsa-scarlett-gui
-    ];
+    ] ++ focusrite.packages;
 
     programs.hyprland.enable = true;
     # hyprlock authenticates through PAM and cannot unlock without a service
