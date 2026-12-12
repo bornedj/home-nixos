@@ -228,7 +228,7 @@ Themes are defined in `home/programs/theme/themes.nix`:
 ocean = {
   primary = ./wallpapers/vagabond-water.jpg;
   secondary = ./wallpapers/zoro-luffy-ocean.jpg;
-  sourceColorIndex = 1;   # which dominant colour of the primary seeds matugen
+  sourceColorIndex = 1;   # which dominant color of the primary seeds matugen
 };
 ```
 
@@ -255,7 +255,7 @@ rebuild:
 picks up template changes without reverting the chosen theme. With no saved
 choice, or one naming a theme that was removed, it falls back to
 `desktop.theme.default`. The reload step re-signals tmux, nvim, ghostty and
-Hyprland, and skips any that are not running; Quickshell watches its colour
+Hyprland, and skips any that are not running; Quickshell watches its color
 file.
 
 The monitor names `theme-switch` needs come from `desktop.monitors` through
@@ -466,7 +466,7 @@ init files are assembled from several modules in a known order:
 | `programs.neovim.initLua`    | 200   | home-manager's preamble         |
 |                              | 300   | `options.lua`                   |
 |                              | 350   | copilot globals                 |
-|                              | 400   | host colours                    |
+|                              | 400   | host colors                    |
 | `programs.zsh.initContent`   | 800   | oh-my-zsh (home-manager)        |
 |                              | 900   | vi mode, after `bindkey -e`     |
 | `programs.tmux.extraConfig`  | 900   | shared `tmux.conf`              |
@@ -599,17 +599,17 @@ Startup then runs in this order:
 1. **`init.lua`**, assembled by home-manager from `programs.neovim.initLua`
    pieces in `mkOrder` order: home-manager's own preamble at 200, the
    shared `options.lua` at 300 (sets `mapleader` and `vim.opt`), the
-   copilot globals at 350 when that layer is on, the host's colour script
+   copilot globals at 350 when that layer is on, the host's color script
    at 400. Nothing else goes through `initLua`; no plugin `config` strings
    are used. The copilot globals are here because copilot.vim reads
    `copilot_no_tab_map` while its own `plugin/` file is sourced, and
    `init.lua` is the only stage guaranteed to run before every `plugin/`
    file.
 
-   Colours run here, before any plugin, on purpose: `:colorscheme` clears
+   Colors run here, before any plugin, on purpose: `:colorscheme` clears
    every highlight group, and obsidian.nvim defines its groups only once
-   during `setup()`. Running the colourscheme from `after/plugin` wiped
-   them. From `init.lua` the colourscheme is in place before any `setup()`
+   during `setup()`. Running the colorscheme from `after/plugin` wiped
+   them. From `init.lua` the colorscheme is in place before any `setup()`
    runs. `require('base16-colorscheme')` and `require('onenord')` resolve
    at this point because Neovim's loader searches start packages before
    `packloadall`.

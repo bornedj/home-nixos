@@ -62,7 +62,7 @@ The shape mirrors `components/ThemePicker.qml`:
 - An `IpcHandler { target: "launcher" }` with a `toggle()` function, and
   `vars.menu` changed to `qs ipc call launcher toggle`.
 - A `PanelWindow` on the `Overlay` layer with exclusive keyboard focus, a
-  `TextField` for the query and a `ListView` of results, coloured from
+  `TextField` for the query and a `ListView` of results, colored from
   `Colors.md3`.
 - Up/down to move, Enter to launch, Escape to close.
 

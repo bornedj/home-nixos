@@ -80,7 +80,7 @@ Reboot, log in on tty1, and zsh starts Hyprland.
 
 ## Adding a theme
 
-A theme is one or two wallpapers. The primary image seeds the colour
+A theme is one or two wallpapers. The primary image seeds the color
 palette and is the only image a single-monitor host shows; the optional
 secondary goes on the second monitor of the desktop. Themes are shared, so
 every theme shows up in the picker on both machines.
@@ -88,8 +88,8 @@ every theme shows up in the picker on both machines.
 1. Copy the image into `home/programs/theme/wallpapers/`, and the second
    image too if the theme is a pair.
 
-2. Pick the source colour. matugen seeds the palette from the Nth most
-   dominant colour in the primary image (0 is the most dominant, up to 4).
+2. Pick the source color. matugen seeds the palette from the Nth most
+   dominant color in the primary image (0 is the most dominant, up to 4).
    Preview each index without writing anything:
 
    ```sh

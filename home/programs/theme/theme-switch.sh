@@ -104,7 +104,7 @@ reload() {
     tmux source-file "$HOME/.config/tmux/tmux.conf" || true
   fi
 
-  # nvim re-sources its colours on SIGUSR1.
+  # nvim re-sources its colors on SIGUSR1.
   pkill -USR1 -u "$(id -u)" -x nvim || true
   # ghostty reloads its config on SIGUSR2 (GTK runtime). The binary is a
   # wrapper around .ghostty-wrapped, so the process name never reads

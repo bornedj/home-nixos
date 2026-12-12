@@ -9,10 +9,10 @@ segment='#{E:@bornedj_claude_segment}'
 window_name='#W'
 style_start='#['
 
-# The dot sets its own colour, so in a theme like Nord it has to sit before the
+# The dot sets its own color, so in a theme like Nord it has to sit before the
 # style run that precedes the window name; otherwise the name would inherit the
-# dot colour. dotbar has no style run before #W, so there the window name takes
-# the dot colour; the hop only matters for themes like Nord.
+# dot color. dotbar has no style run before #W, so there the window name takes
+# the dot color; the hop only matters for themes like Nord.
 # The last window name is the one that is shown for a plain window: dotbar puts
 # an ssh-only branch with its own #W inside a #() call ahead of it.
 inject_dot() {
