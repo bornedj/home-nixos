@@ -55,7 +55,6 @@ in
       text = "return ${hostVars}\n";
       force = true;
   };
-
   home.file.".config/hypr/modules/session.lua" = {
       text = sessionLua;
       force = true;
