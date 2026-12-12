@@ -1,7 +1,6 @@
 local vars = require("modules.vars")
 local host_vars = require("modules.host-vars")
 
--- Auto scale until the panel's resolution has been checked on the hardware.
 hl.monitor({
     output   = host_vars.primary,
     mode     = "preferred",
