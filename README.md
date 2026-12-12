@@ -43,11 +43,11 @@ before a consumer bumps its lock.
 
 ## Hosts
 
-`nixosConfigurations.desktop` is the Hyprland desktop. To add another
-machine, such as the `framework` laptop:
+`nixosConfigurations.desktop` is my desktop, `nixosConfigurations.framework` is my laptop. To add another
+machine:
 
-1. Add `framework = mkHost "framework";` in `flake.nix`.
-2. Create `nixos/hosts/framework/` with `default.nix`,
+1. Add `<host name> = mkHost "<host name>";` in `flake.nix`.
+2. Create `nixos/hosts/<host name>/` with `default.nix`,
    `configuration.nix`, `hardware-configuration.nix`, `home.nix` and
    `monitors.lua`.
 3. In `home.nix` set `desktop.monitors.primary` (for example `eDP-1`),
@@ -55,7 +55,7 @@ machine, such as the `framework` laptop:
    `desktop.quickshell.battery.enable` and `desktop.hyprland.laptop.enable`.
 4. Opt in to getty autologin or NOPASSWD sudo in `configuration.nix` if
    wanted, and list machine-only unfree packages in `unfreePackages`.
-5. Switch once with `sudo nixos-rebuild switch --flake ~/dotfiles#framework`.
+5. Switch once with `sudo nixos-rebuild switch --flake ~/dotfiles#<host name>`.
 
 After the rename from `daniel`, the desktop also needs one explicit
 `sudo nixos-rebuild switch --flake ~/dotfiles#desktop`, since the installed
@@ -87,14 +87,8 @@ minutes idle and turns the screens off after 15.
     - [x] mem util
     - [x] clock
     - [x] workspace selector
-    - [ ] power icon with drawer
-        - make the icons dynamic with the theme.
-          [mdi-cli](https://github.com/arnellebalane/mdi-cli) is a cli for
-          generating material design icons. I should be able to use this to
-          generate the icons. Would probably be best to do them on a nix build
-          and write the files as symlinks. QS can use the symlinks for their
-          paths. This lets the icons color swap with the theme picker.
-    - [ ] newtork
+    - [x] power icon with drawer
+    - [x] newtork
 - [ ] setup screensharing
 - [x] setup screenshotting
 - [x] matugen setup
@@ -103,6 +97,7 @@ minutes idle and turns the screens off after 15.
     - [x] hyprland
     - [x] tmux
     - [x] quickshell
+    - [ ] zen
 - [ ] application launcher
 - [ ] window fuzzy finder
 - [ ] workspace manager - SUPER tab on windows
