@@ -1,7 +1,6 @@
 -- matugen's own base16 accents are sampled from the image, so a dark,
--- low-chroma wallpaper yields accents as dark as the background. The Material
--- roles are tuned for contrast against a dark surface, so base16 is built from
--- those instead.
+-- wallpaper returns accents that are too dark for the background. 
+-- So material is used for colors instead with their higher contrast
 require('base16-colorscheme').setup({
   base00 = "{{colors.surface.default.hex}}",
   base01 = "{{colors.surface_container.default.hex}}",
