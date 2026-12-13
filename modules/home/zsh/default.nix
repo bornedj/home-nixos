@@ -68,6 +68,8 @@ in
         # the private repo where the certs are hosted
         update = "cd ${flake.dir} && nixos-rebuild switch --flake .#${flake.host} --sudo";
         switch = "nixos-rebuild switch --flake .#${flake.host} --sudo";
+        nsh = "nix shell --command $SHELL";
+        nd = "nix develop";
 
         latest_tag = "git tag --sort=creatordate | tail -n 1";
 
