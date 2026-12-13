@@ -1,6 +1,5 @@
 local host_vars = require("modules.host-vars")
 require("modules.host")
-require("modules.rules")
 require("modules.binds")
 require("modules.autostart")
 require("modules.session")

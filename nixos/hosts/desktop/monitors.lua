@@ -71,12 +71,3 @@ hl.workspace_rule({
 
 hl.workspace_rule({ workspace = "9", monitor = host_vars.primary, default_name = vars.workspace.alsa_scarlett, persistent = true,})
 hl.workspace_rule({ workspace = "10", monitor = host_vars.primary, default_name = vars.workspace.ardour, persistent = true })
-
--- Pins sit here, not in rules.lua, because a single-monitor host has no
--- secondary output to name.
-hl.window_rule({match = {class = vars.browser}, monitor = host_vars.secondary})
-hl.window_rule({match = {class = vars.discord}, monitor = host_vars.secondary})
-hl.window_rule({match = {class = "com.mitchellh.ghostty"}, monitor = host_vars.primary})
-hl.window_rule({match = {class = vars.steam}, monitor = host_vars.primary})
-hl.window_rule({match = {class = "cider"}, monitor = host_vars.primary})
-hl.window_rule({match = {class = "cs2"}, monitor = host_vars.primary})

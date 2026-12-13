@@ -3,13 +3,19 @@ local vars = require("modules.vars")
 ---- KEYBINDINGS ----
 ---------------------
 
+local function workspaceRule(name)
+    return {
+        workspace = "name:" .. name
+    }
+end
+
 -- main apps
-hl.bind(vars.mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
-hl.bind(vars.mainMod .. " + B", hl.dsp.exec_cmd(vars.browser))
-hl.bind(vars.mainMod .. " + M", hl.dsp.exec_cmd(vars.music))
-hl.bind(vars.mainMod .. " + D", hl.dsp.exec_cmd(vars.discord))
+hl.bind(vars.mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal, workspaceRule(vars.workspace.terminal)))
+hl.bind(vars.mainMod .. " + B", hl.dsp.exec_cmd(vars.browser, workspaceRule(vars.workspace.browser)))
+hl.bind(vars.mainMod .. " + M", hl.dsp.exec_cmd(vars.music, workspaceRule(vars.workspace.music)))
+hl.bind(vars.mainMod .. " + D", hl.dsp.exec_cmd(vars.discord, workspaceRule(vars.workspace.discord)))
 hl.bind(vars.mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
-hl.bind(vars.mainMod .. " + S", hl.dsp.exec_cmd(vars.steam))
+hl.bind(vars.mainMod .. " + S", hl.dsp.exec_cmd(vars.steam, workspaceRule(vars.workspace.steam)))
 
 -- theme picker and lock screen
 hl.bind(vars.mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call theme toggle"))
