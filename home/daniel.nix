@@ -80,7 +80,6 @@
     ardour
 
     grim
-    (callPackage ./pkgs/gifterm.nix {})
   ];
 
   programs.discord = {
