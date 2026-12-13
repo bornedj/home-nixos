@@ -73,6 +73,14 @@ Scope {
                 visible: powerButton.isPowerMenuOpen
                 color: "transparent"
 
+                grabFocus: true
+
+                onVisibleChanged: {
+                    if (!visible) {
+                        powerButton.isPowerMenuOpen = false;
+                    }
+                }
+
                 Rectangle {
                     color: Colors.base16.base01
                     height: parent.height
