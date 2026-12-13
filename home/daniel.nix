@@ -3,9 +3,27 @@
   inputs,
   self,
   config,
+  lib,
   ...
 }:
 
+let 
+    programsDir = ./programs;
+    entries = builtins.readDir programsDir;
+    programs = lib.mapAttrsToList (
+        name: type: 
+            let
+                path = programsDir + "/${name}";
+            in
+            if type == "regular" && lib.hasSuffix ".nix" name then
+                path
+            else if type == "directory" && builtins.pathExists (path + "/default.nix") then
+                path
+            else
+                null
+    )
+    entries;
+in
 {
   home.username = "daniel";
   home.homeDirectory = "/home/daniel";
@@ -15,17 +33,10 @@
   imports = [
     self.homeModules.default
     ./options.nix
-    ./programs/zsh.nix
-    ./programs/nvim
-    ./programs/tmux
-    ./programs/hyprland
-    ./programs/theme
-    ./programs/hyprlock
-    ./programs/ghostty
-    ./programs/quickshell
     ./sops
     inputs.sops-nix.homeManagerModules.sops
-  ];
+  ] ++
+  programs;
 
   bornedj = {
     flake = {
