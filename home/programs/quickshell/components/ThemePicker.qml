@@ -28,7 +28,7 @@ Scope {
     readonly property color cardSelected: themed(Colors.md3.surface_container_highest, "#45475a")
     readonly property color accent: themed(Colors.md3.primary, "#89b4fa")
     readonly property color text: themed(Colors.md3.on_surface, "#cdd6f4")
-    readonly property color textMuted: themed(root.textMuted, "#a6adc8")
+    readonly property color textMuted: themed(Colors.md3.on_surface_variant, "#a6adc8")
 
     readonly property string home: Quickshell.env("HOME")
 
