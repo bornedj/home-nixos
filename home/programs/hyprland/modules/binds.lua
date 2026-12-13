@@ -9,12 +9,14 @@ hl.bind(vars.mainMod .. " + B", hl.dsp.exec_cmd(vars.browser))
 hl.bind(vars.mainMod .. " + M", hl.dsp.exec_cmd(vars.music))
 hl.bind(vars.mainMod .. " + D", hl.dsp.exec_cmd(vars.discord))
 hl.bind(vars.mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
-hl.bind(vars.mainMod .. " + R", hl.dsp.exec_cmd(vars.menu))
 hl.bind(vars.mainMod .. " + S", hl.dsp.exec_cmd(vars.steam))
 
 -- theme picker and lock screen
 hl.bind(vars.mainMod .. " + W", hl.dsp.exec_cmd("qs ipc call theme toggle"))
 hl.bind(vars.mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("pidof hyprlock || hyprlock"))
+
+-- app launcher
+hl.bind(vars.mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
 -- windows
 hl.bind(vars.mainMod .. " + X", hl.dsp.window.close())
