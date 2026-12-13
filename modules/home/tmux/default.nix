@@ -30,7 +30,7 @@ let
           if cfg.sessionizerRoots == [ ] then
             "true"
           else
-            "find ${lib.escapeShellArgs cfg.sessionizerRoots} -mindepth 1 -maxdepth 1 -type d"
+            "fd -t d -d 1 --min-depth=1 . ${lib.escapeShellArgs cfg.sessionizerRoots}"
         }
       }
 
