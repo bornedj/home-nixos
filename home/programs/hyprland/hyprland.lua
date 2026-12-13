@@ -3,6 +3,7 @@ require("modules.host")
 require("modules.binds")
 require("modules.autostart")
 require("modules.session")
+require("modules.rules")
 if host_vars.laptop then
     require("modules.laptop")
 end
