@@ -5,7 +5,7 @@ local vars = require("modules.vars")
 
 local function workspaceRule(name)
     return {
-        workspace = "name:" .. name
+        workspace = "name:" .. name .. " silent"
     }
 end
 
