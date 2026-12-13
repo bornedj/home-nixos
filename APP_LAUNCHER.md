@@ -202,3 +202,10 @@ generated QML file, the way `HostConfig.qml` is generated today, so the
 2. If the ranking without usage history gets annoying, replace the fzf
    `Process` with the sidecar. The QML side changes in one place, since
    both return a list of entry IDs.
+
+## Style
+
+Thinking 3x3 grid of application icons if they have them (ghostty for shell
+stuff). Input box that shows substring entered. Filter like fzf, substring
+character order matters, but can be dispersed through the application name.
+
