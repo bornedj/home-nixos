@@ -98,7 +98,7 @@ minutes idle and turns the screens off after 15.
     - [x] tmux
     - [x] quickshell
     - [ ] zen
-- [ ] application launcher
+- [x] application launcher
 - [ ] window fuzzy finder
 - [ ] workspace manager - SUPER tab on windows
 - [ ] file explorer
