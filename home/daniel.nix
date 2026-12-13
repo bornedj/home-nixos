@@ -71,7 +71,7 @@ in
           key = "o";
         }
       ];
-      sessionizerRoots = [ config.bornedj.workspace.reposDir ];
+      sessionizerRoots = [ config.bornedj.workspace.reposDir config.home.homeDirectory ];
     };
     nvim = {
       enable = true;
