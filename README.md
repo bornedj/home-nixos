@@ -103,3 +103,4 @@ minutes idle and turns the screens off after 15.
 - [ ] window fuzzy finder
 - [ ] workspace manager - SUPER tab on windows
 - [ ] file explorer
+    - using yazi for now, and may not build a gui element
