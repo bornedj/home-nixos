@@ -1,0 +1,147 @@
+/* Matugen Zen Browser Theme */
+:root {
+  --zen-primary-color: {{colors.primary_container.default.hex}} !important;
+  --toolbarbutton-icon-fill: {{colors.primary.default.hex}} !important;
+  --toolbar-field-color: {{colors.on_background.default.hex}} !important;
+  --tab-selected-textcolor: {{colors.primary.default.hex}} !important;
+  --toolbar-color: {{colors.on_background.default.hex}} !important;
+  --arrowpanel-color: {{colors.on_background.default.hex}} !important;
+  --arrowpanel-background: {{colors.surface_container.default.hex}} !important;
+  --sidebar-text-color: {{colors.on_background.default.hex}} !important;
+  --zen-main-browser-background: {{colors.background.default.hex}} !important;
+  --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
+}
+
+#zen-browser-background {
+  --zen-main-browser-background: {{colors.background.default.hex}} !important;
+  --zen-background-opacity: 1 !important;
+}
+
+#zen-toolbar-background {
+  --zen-main-browser-background-toolbar: {{colors.background.default.hex}} !important;
+  --zen-background-opacity: 1 !important;
+}
+
+.sidebar-placesTree {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#zen-workspaces-button {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+#TabsToolbar {
+  background-color: {{colors.background.default.hex}} !important;
+}
+
+.urlbar-background {
+  background-color: {{colors.surface_container.default.hex}} !important;
+}
+
+.urlbar-input::selection {
+  color: {{colors.on_primary.default.hex}} !important;
+  background-color: {{colors.primary.default.hex}} !important;
+}
+
+.urlbarView-url {
+  color: {{colors.on_surface_variant.default.hex}} !important;
+}
+
+toolbar .toolbarbutton-1 {
+  &:not([disabled]) {
+    &:is([open], [checked])
+      > :is(
+        .toolbarbutton-icon,
+        .toolbarbutton-text,
+        .toolbarbutton-badge-stack
+      ) {
+      fill: {{colors.primary.default.hex}}
+    }
+  }
+}
+
+#zen-appcontent-navbar-container {
+  background-color: {{colors.background.default.hex}} !important;
+}
+
+#PanelUI-menu-button .toolbarbutton-icon,
+#downloads-button .toolbarbutton-icon,
+#unified-extensions-button .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#PanelUI-menu-button .toolbarbutton-badge-stack,
+#downloads-button .toolbarbutton-badge-stack,
+#unified-extensions-button .toolbarbutton-badge-stack {
+  fill: {{colors.primary.default.hex}} !important;
+  color: {{colors.primary.default.hex}} !important;
+}
+
+#ContentSelectDropdown menupopup menuitem {
+  color: {{colors.on_surface.default.hex}} !important;
+}
+
+toolbar .toolbarbutton-1 > .toolbarbutton-icon {
+  fill: {{colors.primary.default.hex}} !important;
+}
+
+/* Matugen foreground colors */
+:root {
+  color-scheme: dark !important;
+
+  --matugen-foreground: {{colors.primary.default.hex}};
+  --matugen-foreground-secondary: {{colors.on_surface_variant.default.hex}};
+  --matugen-selection: {{colors.surface_container_high.default.hex}};
+
+  --toolbox-textcolor: var(--matugen-foreground) !important;
+  --toolbox-textcolor-inactive: var(--matugen-foreground) !important;
+  --toolbar-color: var(--matugen-foreground) !important;
+  --toolbar-field-color: var(--matugen-foreground) !important;
+  --toolbar-field-focus-color: var(--matugen-foreground) !important;
+  --tab-selected-textcolor: var(--matugen-foreground) !important;
+  --tab-selected-bgcolor: var(--matugen-selection) !important;
+}
+
+/* Workspace foreground */
+zen-workspace {
+  --toolbox-textcolor: var(--matugen-foreground) !important;
+  color: var(--matugen-foreground) !important;
+}
+
+/* Tab titles */
+.tabbrowser-tab .tab-label {
+  color: var(--matugen-foreground) !important;
+}
+
+/* Folder and group labels */
+zen-folder > .tab-group-label-container > label,
+.tab-group-label {
+  color: var(--matugen-foreground) !important;
+}
+
+/* Workspace title */
+#zen-current-workspace-indicator {
+  color: var(--matugen-foreground) !important;
+}
+
+/* URL bar */
+#urlbar,
+#urlbar-input {
+  color: var(--matugen-foreground) !important;
+}
+
+#urlbar-input::placeholder {
+  color: var(--matugen-foreground-secondary) !important;
+}
+
+/* URL bar search results */
+.urlbarView-row,
+.urlbarView-title,
+.urlbarView-action {
+  color: var(--matugen-foreground) !important;
+}
+
+.urlbarView-url {
+  color: var(--matugen-foreground-secondary) !important;
+}

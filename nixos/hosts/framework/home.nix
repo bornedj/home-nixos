@@ -13,6 +13,7 @@
     hyprland.laptop.enable = true;
     hyprland.sensitivity = 0.4;
     theme.default = "eclipse";
+    theme.zenProfile = "/home/daniel/.config/zen/67htnk47.Default Profile";
     quickshell.battery.enable = true;
   };
 }

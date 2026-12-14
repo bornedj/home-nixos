@@ -93,6 +93,14 @@ in
       input = ./templates/hyprland.lua;
       output = "~/.config/hypr/modules/colors.lua";
     };
+    zen-chrome = {
+        input = ./templates/zen-userchrome.css;
+        output = "~/.config/zen/generated/userchrome.css";
+    };
+    zen-content = {
+        input = ./templates/zen-usercontent.css;
+        output = "~/.config/zen/generated/usercontent.css";
+    };
   };
 
   # After linkGeneration, because on the first switch the outputs are still

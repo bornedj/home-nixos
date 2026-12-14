@@ -47,6 +47,14 @@ in
         type = types.enum (builtins.attrNames (import ./programs/theme/themes.nix));
         description = "Theme applied when no theme has been picked yet.";
       };
+
+      zenProfile = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        example = ".zen/xxxxxxxx.Default Profile";
+        description = "Home-relative path to the Zen browser profile.";
+      };
+
       templates = mkOption {
         type = types.attrsOf (
           types.submodule {

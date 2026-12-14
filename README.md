@@ -97,7 +97,8 @@ minutes idle and turns the screens off after 15.
     - [x] hyprland
     - [x] tmux
     - [x] quickshell
-    - [ ] zen
+    - [x] zen
+        > only way to get the hot reload for theme is installing plugins
 - [x] application launcher
 - [ ] window fuzzy finder
 - [ ] workspace manager - SUPER tab on windows
