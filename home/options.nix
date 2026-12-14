@@ -36,9 +36,9 @@ in
       };
       laptop.enable = mkEnableOption "touchpad, workspace swipe and brightness keys";
       sensitivity = mkOption {
-          type = types.float;
-          default = 0.0;
-          description = "Cursor sensitivity, defaults to hyprland default of 0.0";
+        type = types.float;
+        default = 0.0;
+        description = "Cursor sensitivity, defaults to hyprland default of 0.0";
       };
     };
 
