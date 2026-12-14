@@ -145,3 +145,41 @@ zen-folder > .tab-group-label-container > label,
 .urlbarView-url {
   color: var(--matugen-foreground-secondary) !important;
 }
+
+/* right click hover menu fixes */
+/* Context menu palette */
+menupopup {
+  --panel-color: var(--matugen-foreground) !important;
+  --menu-color: var(--matugen-foreground) !important;
+  --menu-disabled-color: {{colors.outline.default.hex}} !important;
+  --menuitem-hover-background-color: var(--matugen-selection) !important;
+}
+
+/* Context menu items and submenus */
+menupopup > :is(menuitem, menu) {
+  color: var(--matugen-foreground) !important;
+}
+
+/* Hovered and keyboard-selected menu items */
+menupopup > :is(menuitem, menu):not([disabled="true"]):is(
+  :hover,
+  [_moz-menuactive="true"]
+) {
+  background-color: var(--matugen-selection) !important;
+  color: var(--matugen-foreground) !important;
+}
+
+/* Disabled menu items */
+menupopup > :is(menuitem, menu)[disabled="true"] {
+  color: {{colors.outline.default.hex}} !important;
+}
+
+/* Submenu arrows */
+menupopup .menu-right {
+  fill: currentColor !important;
+}
+
+/* Menu separators */
+menupopup > menuseparator {
+  border-color: {{colors.outline_variant.default.hex}} !important;
+}
