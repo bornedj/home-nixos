@@ -1,5 +1,5 @@
 vim.g.db_ui_winwidth = 50
-vim.g.db_ui_trim = 40
+vim.g.db_ui_oracle_trim = 40
 
 vim.keymap.set("n", "<leader>db", "<cmd>silent DBUIToggle<CR>")
 

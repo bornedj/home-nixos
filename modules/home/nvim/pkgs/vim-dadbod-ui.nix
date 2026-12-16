@@ -8,6 +8,6 @@ pkgs.vimUtils.buildVimPlugin {
     owner = "bornedj";
     repo = "vim-dadbod-ui";
     rev = "fix/oracle-table-name-truncation-237";
-    hash = "sha256-C3eR5PfOd/RRlQVEUcPpd/XyelPP6jPrbtGhcIzN0lU=";
+    hash = "sha256-zJVcnaqBmLMDZKoV2Dx4SAM4+NSgR+l+oXbOnh4HH+Y=";
   };
 }
