@@ -24,6 +24,9 @@ hl.bind(vars.mainMod .. " + SHIFT + Escape", hl.dsp.exec_cmd("pidof hyprlock || 
 -- app launcher
 hl.bind(vars.mainMod .. " + R", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
 
+-- window switcher
+hl.bind(vars.mainMod .. " + F", hl.dsp.exec_cmd("qs ipc call window_switcher toggle"))
+
 -- restart window manager
 hl.bind(vars.mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 hl.bind(vars.mainMod .. " + CTRL + R", hl.dsp.exec_cmd("qs kill; qs -d"))

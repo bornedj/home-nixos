@@ -5,4 +5,5 @@ Scope {
     Bar {}
     ThemePicker {}
     AppLauncher {}
+    WindowSwitcher {}
 }
