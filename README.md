@@ -105,7 +105,7 @@ minutes idle and turns the screens off after 15.
     - [x] clock
     - [x] workspace selector
     - [x] power icon with drawer
-    - [x] newtork
+    - [x] network
 - [ ] setup screensharing
 - [x] setup screenshotting
 - [x] matugen setup
