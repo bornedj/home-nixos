@@ -7,7 +7,7 @@ module.music = "cider-2"
 module.discord = "discord"
 module.steam = "steam"
 module.ardour = "(?i)^ardour-[0-9].*$"
-module.alsa_scarlett = "^(vu\\.b4\\.alsa-scarlett-gui|\\.alsa-scarlett-gui-wrapped)$"
+module.alsa_scarlett = ".*alsa.*"
 
 -- workspace names
 module.workspace = {
