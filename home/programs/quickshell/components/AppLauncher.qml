@@ -40,7 +40,7 @@ Scope {
                 workspace = "${workspace.id}"
             })`
         )
-        modal.opened = false
+        modal.close()
     }
 
     IpcHandler {
