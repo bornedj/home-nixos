@@ -2,6 +2,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
 import Quickshell.Widgets
@@ -32,8 +33,9 @@ Scope {
     signal dismissed()
 
     function close(): void {
-        root.opened = false;
-        root.dismissed();
+        if (!opened) return;
+        opened = false;
+        dismissed();
     }
 
     onOpenedChanged: {
@@ -58,17 +60,21 @@ Scope {
 
             readonly property real inset: 20
             readonly property int count: root.model?.length ?? 0
+            readonly property int capacity: Math.max(1, Math.floor(
+                (width * 0.85 - 2 * inset) / root.cellWidth
+            ))
 
-            readonly property int columns: Math.max(1,
-                Math.min(
-                    count,
-                    root.maxColumns,
-                    Math.floor((width * 0.85 - 2 * inset) / root.cellWidth)
-                ))
+            // searchable keeps the full configured with even with one result
+            // Non-searchable: sizes to number of items in the model
+            readonly property int columns: root.searchable
+                ? Math.max(1, Math.min(root.maxColumns, capacity))
+                : Math.max(1, Math.min(count, root.maxColumns, capacity))
 
             readonly property int rows: Math.max(1,
-                Math.min(root.maxRows,
-                    Math.ceil(count / columns)))
+                Math.min(root.maxRows, Math.ceil(count / columns)))
+
+            readonly property real gridWidth: columns * root.cellWidth
+            readonly property real gridHeight: rows * root.cellHeight
 
             screen: root.targetScreen
             color: "transparent"
@@ -94,6 +100,7 @@ Scope {
             Rectangle {
                 anchors.fill: parent
                 color: Qt.alpha(Colors.md3.scrim, 0.6)
+                opacity: 0.8
 
                 MouseArea {
                     anchors.fill: parent
@@ -105,22 +112,17 @@ Scope {
                 id: panel
                 anchors.centerIn: parent
 
-                width: win.columns * root.cellWidth
-                    + 2 * win.inset
+                width: win.gridWidth + 2 * win.inset
+                height: header.height + win.gridHeight + 3 * win.inset
 
-                height: Math.min(
-                    win.rows * root.cellHeight,
-                    win.height * 0.8
-                ) + header.height + 3 * win.inset
-
-                color: Colors.md3.surface
+                color: root.surface
                 radius: 12
 
                 MouseArea {
                     anchors.fill: parent
                 }
 
-                Item {
+                RowLayout {
                     id: header
 
                     anchors {
@@ -131,35 +133,31 @@ Scope {
                     }
 
                     height: 28
+                    spacing: 12
 
                     Text {
                         id: heading
                         text: root.title
-                        color: Colors.md3.primary
+                        color: root.accent
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 16
                             bold: true
                         }
+                        Layout.alignment: Qt.AlignVCenter
                     }
 
                     TextInput {
                         id: search
 
                         visible: root.searchable
-                        anchors {
-                            left: heading.right
-                            leftMargin: 16
-                            verticalCenter: parent.verticalCenter
-                        }
-
-                        width: 240
-                        height: 28
+                        Layout.fillWidth: true
+                        Layout.minimumWidth: 80
+                        Layout.alignment: Qt.AlignVCenter
+                        color: root.text
+                        selectionColor: root.accent
 
                         text: root.filter
-                        color: Colors.md3.on_surface
-                        selectionColor: Colors.md3.primary
-
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 14
@@ -181,8 +179,8 @@ Scope {
                     }
 
                     Text {
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
+                        Layout.alignment: Qt.AlignVCenter
+                        Layout.maximumWidth: implicitWidth
 
                         text: search.activeFocus
                             ? "enter select   esc navigate"
@@ -190,7 +188,7 @@ Scope {
                                 ? "hjkl move   i filter   enter select   esc close"
                                 : "hjkl move   enter select   esc close"
 
-                        color: Colors.md3.on_surface_variant
+                        color: root.textMuted
                         font {
                             family: "Maple Mono NF"
                             pixelSize: 12
@@ -199,10 +197,10 @@ Scope {
                 }
 
                 Text {
-                    anchors.centerIn: parent
+                    anchors.centerIn: grid
                     visible: win.count === 0
                     text: root.emptyText
-                    color: Colors.md3.on_surface
+                    color: root.text
                 }
 
                 GridView {
@@ -229,10 +227,8 @@ Scope {
                     keyNavigationWraps: false
                     highlightMoveDuration: 0
 
-                    currentIndex: Math.max(0,
-                        Math.min(root.initialIndex, count - 1))
-
                     Component.onCompleted: {
+                        currentIndex = Math.max(0, Math.min(root.initialIndex, count - 1));
                         if (root.searchable)
                             search.forceActiveFocus();
                         else
