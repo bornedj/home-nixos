@@ -80,6 +80,23 @@ single-monitor host; the optional secondary goes on the second monitor.
 `SUPER + SHIFT + Escape` locks with hyprlock. hypridle locks after 10
 minutes idle and turns the screens off after 15.
 
+## App launcher
+
+- `SUPER + R` opens the app launcher
+- Entries come from hyprland's `DesktopEntries`
+- Supports vim commands to navigate app list, with an insert mode for fuzzy
+  searching by name
+- Applications launch in the focused workspace
+
+## Window Switcher
+
+- `SUPER F` opens the window switcher
+- Entries come from hyprland's `TopLevels`
+    > Windows with no workspace or address are discarded
+- Supports vim commands to navigate window list, with an insert mode for fuzzy
+  searching by title and app ID
+- The selected window is focused
+
 ## TODO
 - [x] status bar
     - [x] cpu util
