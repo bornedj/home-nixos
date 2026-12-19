@@ -20,7 +20,7 @@ Scope {
     function pick(name: string): void {
         applyProc.command = ["theme-switch", "apply", name];
         applyProc.running = true;
-        modal.opened = false;
+        modal.close()
     }
 
     Process {
