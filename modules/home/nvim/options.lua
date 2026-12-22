@@ -4,6 +4,11 @@ vim.opt.timeoutlen = 2000
 vim.opt.nu = true
 vim.opt.relativenumber = true
 
+-- Nvim 0.13 replaced netrw with the read-only dir.lua browser for directory
+-- buffers; keep netrw for its sorting and file operations.
+vim.g.loaded_nvim_dir_plugin = 1
+vim.cmd.packadd("netrw")
+
 -- indentation
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
