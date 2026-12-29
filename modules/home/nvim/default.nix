@@ -154,7 +154,7 @@ in
               nvim-treesitter.withAllGrammars
               nvim-lspconfig
               comment-nvim
-              harpoon
+              harpoon2
               obsidian-nvim
               telescope-nvim
               which-key-nvim

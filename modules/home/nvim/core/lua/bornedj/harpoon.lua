@@ -1,14 +1,14 @@
-local mark = require("harpoon.mark")
-local ui = require("harpoon.ui")
+local harpoon = require("harpoon")
 
-vim.keymap.set("n", "<leader>a", mark.add_file)
-vim.keymap.set("n", "<C-e>", ui.toggle_quick_menu)
+-- Apply quick menu edits on close rather than only on :w, matching how the
+-- menu behaved under harpoon v1.
+harpoon:setup({ settings = { save_on_toggle = true, sync_on_ui_close = true } })
 
-vim.keymap.set("n", "<C-z>", function() ui.nav_file(1) end)
-vim.keymap.set("n", "<C-x>", function() ui.nav_file(2) end)
-vim.keymap.set("n", "<C-c>", function() ui.nav_file(3) end)
-vim.keymap.set("n", "<C-v>", function() ui.nav_file(4) end)
-vim.keymap.set("n", "<M-z>", function() ui.nav_file(5) end)
-vim.keymap.set("n", "<M-x>", function() ui.nav_file(6) end)
-vim.keymap.set("n", "<M-c>", function() ui.nav_file(7) end)
-vim.keymap.set("n", "<M-v>", function() ui.nav_file(8) end)
+local list = function() return harpoon:list() end
+
+vim.keymap.set("n", "<leader>a", function() list():add() end)
+vim.keymap.set("n", "<C-e>", function() harpoon.ui:toggle_quick_menu(list()) end)
+
+for index, key in ipairs({ "<C-z>", "<C-x>", "<C-c>", "<C-v>", "<M-z>", "<M-x>", "<M-c>", "<M-v>" }) do
+    vim.keymap.set("n", key, function() list():select(index) end)
+end
