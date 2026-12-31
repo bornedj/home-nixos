@@ -114,7 +114,7 @@ in
 
       listener = [
         {
-          timeout = 600;
+          timeout = config.desktop.hypridle.timeout;
           on-timeout = "${loginctl} lock-session";
         }
         {

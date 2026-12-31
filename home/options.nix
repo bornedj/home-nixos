@@ -42,6 +42,14 @@ in
       };
     };
 
+    hypridle = {
+        timeout = mkOption {
+            type = types.number;
+            default = 600;
+            description = "Time before hypridle locks screen.";
+        };
+    };
+
     theme = {
       default = mkOption {
         type = types.enum (builtins.attrNames (import ./programs/theme/themes.nix));
